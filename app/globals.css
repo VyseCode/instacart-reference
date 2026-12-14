@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-app: var(--bg-app);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-active: var(--bg-active);
+  --color-bg-input: var(--bg-input);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-star: var(--star);
+  --color-header: var(--header-bg);
+  --font-sans: var(--font-sans);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+}
+
+:root {
+  --bg-app: #ffffff;
+  --bg-panel: #f6f6f6;
+  --bg-hover: #eeeeee;
+  --bg-active: #e2e2e2;
+  --bg-input: #f6f6f6;
+  --text-primary: #343434;
+  --text-secondary: #5a5a5a;
+  --text-muted: #8a8a8a;
+  --border-subtle: #e5e5e5;
+  --border-strong: #343434;
+  --accent: #0aad0a;
+  --accent-hover: #078a08;
+  --accent-soft: #e6f7e6;
+  --header-bg: #0aad0a;
+  --danger: #c1272d;
+  --success: #0aad0a;
+  --star: #f5a623;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, ui-sans-system, system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+}
+
+html, body { background: var(--bg-app); color: var(--text-primary); font-family: var(--font-sans); }
+* { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-up { animation: fadeUp 180ms ease-out both; }
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.animate-slide-in { animation: slideIn 220ms ease-out both; }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, var(--bg-hover) 25%, var(--bg-active) 50%, var(--bg-hover) 75%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
